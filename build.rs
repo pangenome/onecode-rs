@@ -11,6 +11,10 @@ fn main() {
         .flag("-fno-strict-aliasing")
         .flag("-DNDEBUG")
         .flag("-std=c11")  // Required for _Thread_local support
+        // ONElib assumes a signed char: ltfRead sign-extends a small negative
+        // integer with (char). char is unsigned on aarch64 Linux, where such
+        // an integer read back as a positive value of 128 to 255.
+        .flag_if_supported("-fsigned-char")
         .warnings(true)
         .extra_warnings(true)
         .opt_level(3)
