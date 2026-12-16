@@ -312,10 +312,11 @@ pub struct OneInfo {
     pub isUseListCodec: bool,
     pub binaryTypePack: ::core::ffi::c_char,
     pub listTack: I64,
+    pub listShared: *mut OneCodec,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of OneInfo"][::core::mem::size_of::<OneInfo>() - 288usize];
+    ["Size of OneInfo"][::core::mem::size_of::<OneInfo>() - 296usize];
     ["Alignment of OneInfo"][::core::mem::align_of::<OneInfo>() - 8usize];
     ["Offset of field: OneInfo::isObject"][::core::mem::offset_of!(OneInfo, isObject) - 0usize];
     ["Offset of field: OneInfo::index"][::core::mem::offset_of!(OneInfo, index) - 8usize];
@@ -340,6 +341,8 @@ const _: () = {
     ["Offset of field: OneInfo::binaryTypePack"]
         [::core::mem::offset_of!(OneInfo, binaryTypePack) - 273usize];
     ["Offset of field: OneInfo::listTack"][::core::mem::offset_of!(OneInfo, listTack) - 280usize];
+    ["Offset of field: OneInfo::listShared"]
+        [::core::mem::offset_of!(OneInfo, listShared) - 288usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -430,13 +433,12 @@ pub struct OneFile {
     pub binaryTypeUnpack: [::core::ffi::c_char; 256usize],
     pub share: ::core::ffi::c_int,
     pub isFinal: bool,
-    pub fieldLock: pthread_mutex_t,
     pub listLock: pthread_mutex_t,
     pub tempReadFiles: *mut *mut FILE,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of OneFile"][::core::mem::size_of::<OneFile>() - 4280usize];
+    ["Size of OneFile"][::core::mem::size_of::<OneFile>() - 4240usize];
     ["Alignment of OneFile"][::core::mem::align_of::<OneFile>() - 8usize];
     ["Offset of field: OneFile::isCheckString"]
         [::core::mem::offset_of!(OneFile, isCheckString) - 0usize];
@@ -492,11 +494,9 @@ const _: () = {
         [::core::mem::offset_of!(OneFile, binaryTypeUnpack) - 3924usize];
     ["Offset of field: OneFile::share"][::core::mem::offset_of!(OneFile, share) - 4180usize];
     ["Offset of field: OneFile::isFinal"][::core::mem::offset_of!(OneFile, isFinal) - 4184usize];
-    ["Offset of field: OneFile::fieldLock"]
-        [::core::mem::offset_of!(OneFile, fieldLock) - 4192usize];
-    ["Offset of field: OneFile::listLock"][::core::mem::offset_of!(OneFile, listLock) - 4232usize];
+    ["Offset of field: OneFile::listLock"][::core::mem::offset_of!(OneFile, listLock) - 4192usize];
     ["Offset of field: OneFile::tempReadFiles"]
-        [::core::mem::offset_of!(OneFile, tempReadFiles) - 4272usize];
+        [::core::mem::offset_of!(OneFile, tempReadFiles) - 4232usize];
 };
 extern "C" {
     #[doc = "    ROUTINES FOR READING & WRITING ONE FILES IN BOTH ASCII & BINARY (TRANSPARENTLY)\n"]
